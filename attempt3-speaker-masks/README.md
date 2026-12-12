@@ -45,6 +45,19 @@ would be a voice the author could check by ear. `runs/lines_w/` is a retrain of 
 committed: 0.9 GB, and they generate synthetic speeches under real names). Generated samples in `results.json` are synthetic,
 not quotes, and invent facts. Compute: one Runpod A100 80GB, about 4 GPU-hours, about $6.
 
+## Talk to the voices (local only)
+
+`speak.py` loads Qwen3-0.6B plus a trained checkpoint and continues your text in any of the 100 trained members' voices
+(the member's mask is merged into the weights once per switch, so generation runs at base-model speed; Apple GPU, CUDA or CPU).
+
+```
+python speak.py                                           # interactive: :who sanders, :compare frank,foxx, :list senate, :help
+python speak.py --compare sanders,"ron paul",base --prompt "Mr. President, the problem is that the"
+```
+
+It needs `runs/lines_w/speakers.pt` (from `masks.py --mode lines`, saved by default; or `--ckpt` / `SPEAKERS_PT`). The weights are
+not published. Every output is labelled synthetic: a small model that invents facts, imitating a speaking style. Not quotes.
+
 ## Reproduce
 
 Run from this folder.
